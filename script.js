@@ -59,15 +59,36 @@ const glasianDictionary = {
     "bye": "toodaloo"
 };
 
-function translateToGlasia() {
-    const englishText = document.getElementById('englishInput').value;
-    const words = englishText.split(/\s+/);  // Split the input into words
-    const translatedWords = words.map(word => translateWord(word.toLowerCase()));
-    const glasianTranslation = translatedWords.join(' '); // Join the translated words back into a sentence
-    document.getElementById('glasiaOutput').innerText = glasianTranslation;
+function translateText(text) {
+    // Look up each word on its own, so punctuation, capitals and line breaks stay where they are.
+    const word = /([ \t]*)([\p{L}\p{N}]+(?:['\u2019][\p{L}\p{N}]+)*)/gu;
+    return text.replace(word, (match, space, original) => {
+        const key = original.toLowerCase().replace(/\u2019/g, "'"); // iPhones type a curly apostrophe
+        if (!Object.prototype.hasOwnProperty.call(glasianDictionary, key)) return match;
+        let glasian = glasianDictionary[key];
+        if (!glasian) return ""; // a word that Glasian leaves out
+        const first = original.charAt(0);
+        if (first !== first.toLowerCase()) glasian = glasian.charAt(0).toUpperCase() + glasian.slice(1);
+        return space + glasian;
+    }).trim();
 }
 
-function translateWord(word) {
-    // Check if the word exists in the Glasian dictionary, otherwise leave it unchanged
-    return glasianDictionary[word] || word;
+function translateToGlasia() {
+    const englishText = document.getElementById('englishInput').value;
+    const output = document.getElementById('glasiaOutput');
+    const result = translateText(englishText);
+    output.textContent = result || (englishText.trim() ? "(silence)" : "Type something first.");
+    output.classList.toggle('empty', !result);
 }
+
+const form = document.getElementById('form');
+form.addEventListener('submit', event => {
+    event.preventDefault();
+    translateToGlasia();
+});
+document.getElementById('englishInput').addEventListener('keydown', event => {
+    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+        event.preventDefault();
+        translateToGlasia();
+    }
+});

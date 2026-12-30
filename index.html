@@ -1,30 +1,39 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Glasia Language Translator</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#1f5c4d" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10261f" media="(prefers-color-scheme: dark)">
+  <title>Glasia Language Translator</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <h1>Glasia Language Translator</h1>
-        <p>Translate from English to Glasian</p>
-    </header>
+  <header>
+    <div class="wrap">
+      <h1>Glasia Language Translator</h1>
+      <p>Translate from English to Glasian</p>
+    </div>
+  </header>
 
-    <main>
-        <section class="translator">
-            <textarea id="englishInput" placeholder="Enter text in English..."></textarea>
-            <button onclick="translateToGlasia()">Translate</button>
-            <div id="glasiaOutput" class="output"></div>
-        </section>
-    </main>
+  <main class="wrap">
+    <form id="form">
+      <label for="englishInput">English</label>
+      <textarea id="englishInput" rows="5" placeholder="Enter text in English..."></textarea>
+      <button type="submit">Translate</button>
+    </form>
 
-    <footer>
-        <p>&copy; 2025 Glasia Translator | Created by Zobro</p>
-    </footer>
+    <section aria-labelledby="outLabel">
+      <h2 id="outLabel">Glasian</h2>
+      <p id="glasiaOutput" class="empty" aria-live="polite">Your translation appears here.</p>
+    </section>
+  </main>
 
-    <script src="script.js"></script>
+  <footer class="wrap">
+    <p>&copy; 2025 Glasia Translator | Created by Zobro</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
